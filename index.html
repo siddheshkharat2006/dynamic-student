@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Content Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        #content {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #ccc;
+            background-color: #f9f9f9;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Welcome to Dynamic Webpage</h1>
+    <p>Click the button below to change the content:</p>
+    <button id="updateButton">Update Content</button>
+    <div id="content">
+        <p>This is the original content.</p>
+    </div>
+
+    <script>
+        // Select the button and content div
+        const button = document.getElementById('updateButton');
+        const contentDiv = document.getElementById('content');
+
+        // Array of new content options
+        const contentArray = [
+            "Here is some new content!",
+            "JavaScript makes webpages dynamic.",
+            "You clicked the button! Content changed.",
+            "DOM manipulation is fun!",
+            "Another content update. Keep clicking!"
+        ];
+
+        // Function to update content randomly
+        function updateContent() {
+            // Pick a random index from the array
+            const randomIndex = Math.floor(Math.random() * contentArray.length);
+            contentDiv.innerHTML = `<p>${contentArray[randomIndex]}</p>`;
+        }
+
+        // Add click event listener to button
+        button.addEventListener('click', updateContent);
+    </script>
+</body>
+</html>
